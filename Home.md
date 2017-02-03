@@ -1,27 +1,33 @@
 *** NOTE: This repository and wiki description page are under construction. ***
 
 # Introduction
-This github repository provides data and modeling code described in the following paper:
+This github repository provides data and modeling code corresponding to the following paper:
 
 >
 >
 
-If you use these materials in your research, please cite the above paper. You might also be interested in other available datasets and modeling code -- see http://kendrickkay.net/socmodel/ and http://kendrickkay.net/vtcdata/.
+If you use these materials in your research, please cite the above paper. You might also be interested in other available datasets and modeling code -- see [this](http://kendrickkay.net/socmodel/), [this](http://kendrickkay.net/vtcdata/), and [this](http://crcns.org/data-sets/vc/vim-1/about-vim-1). If you have any questions, contact [Kendrick](mailto:kendrick@post.harvard.edu).
 
 # Basic description
 
-There are two fMRI experiments. The first experiment is the main experiment collected in 9 subjects in which a range of stimuli (22 stimuli + 1 blank = 23 conditions) and three different tasks (fixation, categorization, one-back tasks). The second experiment is an additional experiment collected in 1 subject using a wider range of stimuli (114 stimuli + 1 blank = 115 conditions). The data have been pre-processed, including slice time correction, motion correction, and spatial undistortion based on fieldmap measurements. Additionally, the data have been analyzed and denoised using the GLM implemented in GLMdenoise. This prepares the data in the format of beta weights (in units of percent signal change) for further analysis. Independent localizer data were used to define regions of interest (ROIs).
+There are two fMRI experiments. The first experiment is the main experiment which involved 9 subjects, a range of stimuli (22 stimuli + 1 blank = 23 conditions), and three different tasks (fixation task, categorization task, and one-back task). The second experiment is an additional experiment which involved 1 subject, a wider range of stimuli (114 stimuli + 1 blank = 115 conditions), and a single task (fixation task). In Experiment 1, each stimuli corresponds to 10 distinct images (e.g. 10 different faces corresponding to the FACE stimulus), whereas in Experiment 2, each stimulus corresponds to a single image.
+
+The data have been pre-processed, including slice time correction, motion correction, and spatial undistortion based on fieldmap measurements. Additionally, the data have been analyzed and denoised using the GLM implemented in [GLMdenoise](http://kendrickkay.net/GLMdenoise/). Finally, beta weights produced by the GLM have been averaged across each region of interest (ROI) (defined using independent localizer data). The resulting ROI-averaged beta weights (in units of percent signal change) are provided in this repository.
 
 # Code dependencies
 
-For the modeling code, it is assumed that the knkutils repository (http://github.com/kendrickkay/knkutils/) is available on the MATLAB path.
+In order to use the modeling code, it is assumed that the [knkutils](http://github.com/kendrickkay/knkutils/) repository is available on the MATLAB path.
 
 # Files
 
+* README.md - A short text document referring the reader to this wiki.
+
+* experimentN.mat - The stimuli and data from Experiment N.
+
+* experimentN.gif - A sample movie showing what Experiment N actually looked like.
+
 * experimentN.m4v - A sample movie showing what Experiment N actually looked like.
 
-* experimentN.mat - Stimuli and data for Experiment N.
+* experimentNstimuli - A folder of image (.png) files showing the stimuli from Experiment N.
 
-* experimentNstimuli - Image (.png) files showing the stimuli from Experiment 1.
-
-* experimentNthumbnails.png - A single image showing thumbnails of all stimuli. For Experiment 1, this just shows the first of the ten frames corresponding to each stimulus.
+* experimentNthumbnails.png - A single image showing thumbnails of all stimuli. Note that for Experiment 1, this shows just the first of the ten images corresponding to each stimulus.
