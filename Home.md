@@ -20,35 +20,65 @@ In order to use the modeling code, it is assumed that the [knkutils](http://gith
 
 # Files
 
-* README.md - A short text document referring the reader to this wiki.
+* **README.md** - A short text document referring the reader to this wiki.
 
-* experimentN.mat - The stimuli and data from Experiment N.
+* **experimentN.mat** - The stimuli and data from Experiment N.
 
-* experimentN.gif - A sample movie showing what Experiment N actually looked like.
+* **experimentN.gif** - A sample movie showing what Experiment N actually looked like.
 
-* experimentN.m4v - A sample movie showing what Experiment N actually looked like.
+* **experimentN.m4v** - A sample movie showing what Experiment N actually looked like.
 
-* experimentNstimuli - A folder of image (.png) files showing the stimuli from Experiment N.
+* **experimentNstimuli** - A folder of image (.png) files showing the stimuli from Experiment N.
 
-* experimentNthumbnails.png - A single image showing thumbnails of all stimuli. Note that for Experiment 1, this shows just the first of the ten images corresponding to each stimulus.
+* **experimentNthumbnails.png** - A single image showing thumbnails of all stimuli. Note that for Experiment 1, this shows just the first of the ten images corresponding to each stimulus.
 
-## Contents of experimentN.mat
+# Contents of experiment1.mat
 
-* 'roilabels' indicates ROI names (1 x 8).
-* 'stimlabels' indicates stimulus names (1 x 23).
-* 'stimuli' is a uint8 matrix with the stimuli (500 pixels x 500 pixels x 10 images x 23 stimuli). The values should be interpreted as linearly related to luminance values (no gamma adjustment required).
-* 'subjectbeta' contains single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks).
-* 'subjectbetase' is the measurement error on 'subjectbeta' (1/2 of the 68% range of bootstraps).
-* 'subjectbetaboot' contains bootstrapped single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps). Each bootstrap is the result of resampling runs with replacement.
-* 'groupbeta' contains group-averaged beta weights (8 ROIs x 23 stimuli x 3 tasks). A normalization procedure was used to discount differences in overall gain across subjects.
-* 'groupbetase' is the measurement error on 'groupbeta' (1/2 of the 68% range of bootstraps).
-* 'groupbetaboot' contains bootstrapped group-average beta weights (8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps). Each bootstrap is the result of resampling subjects with replacement. 
-* 'subjectrt' contains single-subject reaction times (RTs) for the categorization task (9 subjects x 23 stimuli). These reflect the median across bootstraps of the median RT across trials).
-* 'subjectrtse' is the measurement error on 'subjectrt' (1/2 of the 68% range of bootstraps).
-* 'grouprt' contains group-averaged RTs for the categorization task (1 x 23 stimuli). A normalization procedure was used to discount additive differences in RT across subjects.
-* 'grouprtse' is the measurement error on 'grouprt' (standard error).
-* 'groupcategoryjudgment' indicates the categorization decision ("word", "face", or "other") for each stimulus (1 x 23 stimuli).
-* 'groupcategorypercentage' is the percentage of trials (averaged across subjects) on which a given stimulus was deemed to be the category listed in 'groupcategoryjudgment'.
+* **'roilabels'** indicates ROI names (1 x 8).
+
+* **'stimlabels'** indicates stimulus names (1 x 23).
+
+* **'stimuli'** is a uint8 matrix with the stimuli (500 pixels x 500 pixels x 10 images x 23 stimuli). The values should be interpreted as linearly related to luminance values (no gamma adjustment required).
+
+* **'subjectbeta'** contains single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks).
+
+* **'subjectbetase'** is the measurement error on 'subjectbeta' (1/2 of the 68% range of bootstraps).
+
+* **'subjectbetaboot'** contains bootstrapped single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps). Each bootstrap is the result of resampling runs with replacement.
+
+* **'groupbeta'** contains group-averaged beta weights (8 ROIs x 23 stimuli x 3 tasks). A normalization procedure was used to discount differences in overall gain across subjects.
+
+* **'groupbetase'** is the measurement error on 'groupbeta' (1/2 of the 68% range of bootstraps).
+
+* **'groupbetaboot'** contains bootstrapped group-averaged beta weights (8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps). Each bootstrap is the result of resampling subjects with replacement. 
+
+* **'subjectrt'** contains single-subject reaction times (RTs) for the categorization task (9 subjects x 23 stimuli). These reflect the median across bootstraps of the median RT across trials).
+
+* **'subjectrtse'** is the measurement error on 'subjectrt' (1/2 of the 68% range of bootstraps).
+
+* **'grouprt'** contains group-averaged RTs for the categorization task (1 x 23 stimuli). A normalization procedure was used to discount additive differences in RT across subjects.
+
+* **'grouprtse'** is the measurement error on 'grouprt' (standard error).
+
+* **'groupcategoryjudgment'** indicates the categorization decision ("word", "face", or "other") for each stimulus (1 x 23 stimuli).
+
+* **'groupcategorypercentage'** is the percentage of trials (averaged across subjects) on which a given stimulus was deemed to be the category listed in 'groupcategoryjudgment'.
+
+# Contents of experiment2.mat
+
+The description provided above for experiment1.mat also applies to experiment2.mat, with the following exceptions: there are two ROIs (VWFA, FFA), there is a different number of stimuli (115), there is only 1 image per stimulus, the stimuli have a resolution of 750 pixels x 750 pixels, there is only 1 subject, there is only 1 task, and there are no group-level data nor behavioral data.
+
+# Notes
+
+* There is a slight discrepancy in how 'groupbetase' and 'groupbetaboot' were computed. The 'groupbetase' variable is calculated after normalizing each subject's beta weights to unit length; thus, this discounts differences in overall gain across subjects. On the other hand, the 'groupbetaboot' variable reflects independent bootstrap resampling of subjects; thus, each bootstrap is subject to variability in overall gain, and the variability across bootstraps is somewhat higher than the variability indicated by 'groupbetase'.
+
+* In each experiment, the first stimulus is a blank stimulus. Thus, some of the values (e.g. category judgement) associated with the first stimulus are NaN.
+
+* The pixel values in the movies and .png files depicting the stimuli have been square-rooted so that displaying these files on a typical monitor (with a gamma of ~2.0) will be accurate. For accuracy, use the stimuli as stored in the .mat files.
+
+* Subjects 1-6 had partial brain coverage; only a portion of the IPS was recorded in these subjects. Subjects 7-9 had full brain coverage.
+
+* Regarding 'stimlabels', note the following: Face at 100% contrast is 'FACE'. Word at 100% contrast is 'WORD'. Noise at 100% contrast is 'NOISE'. Face at 0% phase coherence is the same as 'NOISE'. Face at 100% phase coherence is the same as 'FACE'. Word at 100% phase coherence is the same as 'WORD'.
 
 # Terms of use
 
