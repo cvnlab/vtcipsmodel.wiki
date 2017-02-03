@@ -24,5 +24,4 @@ For the modeling code, it is assumed that the knkutils repository (http://github
 
 * experimentNstimuli - Image (.png) files showing the stimuli from Experiment 1.
 
-* salop;;;;;;;;;;;;;;experimentNthumbnails.png - A single image showing thumbnails of all stimuli. For Experiment 1, this just shows the first of the ten frames corresponding to each stimulus.
-
+* experimentNthumbnails.png - A single image showing thumbnails of all stimuli. For Experiment 1, this just shows the first of the ten frames corresponding to each stimulus.
