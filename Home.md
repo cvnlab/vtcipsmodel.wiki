@@ -32,78 +32,23 @@ In order to use the modeling code, it is assumed that the [knkutils](http://gith
 
 * experimentNthumbnails.png - A single image showing thumbnails of all stimuli. Note that for Experiment 1, this shows just the first of the ten images corresponding to each stimulus.
 
+## Contents of experimentN.mat
 
-
-
-
-## Contents of experiment1.mat
-
-
-Contents of the data files
-
-Contents of 'dataset01.mat', 'dataset02.mat', and 'dataset03.mat':
-
-'roivol' is 80 x 80 x 26 with integers between 0 and 14 indicating the ROI assignment. 0 means no ROI assignment.
-
-
-
-
-roilabels - Cell vector indicating ROI names (1 x 8) 
-stimlabels - Cell vector indicating stimulus names (1 x 23) 
-
-stimuli - uint8 matrix with the stimuli. The values should be directly interpreted as luminance values (no gamma correction necessary). (500 pixels x 500 pixels x 10 frames x 23 stimuli). 10 frames, how were they trial presented
-
-subjectbeta - single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks)PSC
-subjectbetase - error on subjectbeta
-subjectbetaboot - single-subject bootstraps of the beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps)
-
-groupbeta - % 8 ROIs x 23 stimuli x 3 tasks
-groupbetase - "
-groupbetaboot - % 8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps
-
-grouprt -  1 x 23 stimuli (mean RT across subjects)
-grouprtse - % 1 x 23 stimuli (regular old standard error calculation)
-
-subjectrt -  % 9 subjects x 23 stimuli (bootstrapped median RT for a given subject)
-subjectrtse - % 9 subjects x 23 stimuli (1/2 of the 68% range)
-
-groupcategoryjudgment - 1 x 23 stimuli with a cell vector of strings and NaN.  'WORD' 'FACE' 'OTHER' NaN
-groupcategorypercentage - 1 x 23 stimuli with percentage of time rated (the mean across subjects)
-
-
-
-
-assume linearized. notes on linearizations
--sqrt for eyeballs
-
-stimulus%02d_%02d.png is just a depiction of
-
-NOTICE that the first stimuli is blank stimulus.
-
-NOTE: just LH
-
-don't load in the png, these have been sqrt and stuff
-
-NOTE that RT cat for blank stimuli will have NaNs
-
-caveat to keep in mind: due to limited coverage, we DO NOT have all 9 subjects beyond IPS1 (IPS2/3/4/5, FEF)
-
-    % NOTES:
-    % face at 100% contrast is FACE
-    % word at 100% contrast is WORD
-    % noise at 100% contrast is NOISE
-    % face at 0phcoh is already NOISE
-    % face at 100phcoh is the same as FACE
-    % word at 100phcoh is the same as WORD
-
-% NOTE:
-% - funny stat discrepancy!
-%   - in original data, bootstrap on the unit lengthed subjects, get md (50) and 1/2 (84-16) as er. then posthoc scale
-%   - in the boot approach, bootstrap and do the appropriate scale given what we see, ... then if you calculate error
-%     bars, they will reflect this funny gain variabiility
-
-expt2: ,'roilabels','stimlabels','stimuli','subjectbeta','subjectbetase','subjectbetaboot');
-
+* 'roilabels' indicates ROI names (1 x 8).
+* 'stimlabels' indicates stimulus names (1 x 23).
+* 'stimuli' is a uint8 matrix with the stimuli (500 pixels x 500 pixels x 10 images x 23 stimuli). The values should be interpreted as linearly related to luminance values (no gamma adjustment required).
+* 'subjectbeta' contains single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks).
+* 'subjectbetase' is the measurement error on 'subjectbeta' (1/2 of the 68% range of bootstraps).
+* 'subjectbetaboot' contains bootstrapped single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps). Each bootstrap is the result of resampling runs with replacement.
+* 'groupbeta' contains group-averaged beta weights (8 ROIs x 23 stimuli x 3 tasks). A normalization procedure was used to discount differences in overall gain across subjects.
+* 'groupbetase' is the measurement error on 'groupbeta' (1/2 of the 68% range of bootstraps).
+* 'groupbetaboot' contains bootstrapped group-average beta weights (8 ROIs x 23 stimuli x 3 tasks x 100 bootstraps). Each bootstrap is the result of resampling subjects with replacement. 
+* 'subjectrt' contains single-subject reaction times (RTs) for the categorization task (9 subjects x 23 stimuli). These reflect the median across bootstraps of the median RT across trials).
+* 'subjectrtse' is the measurement error on 'subjectrt' (1/2 of the 68% range of bootstraps).
+* 'grouprt' contains group-averaged RTs for the categorization task (1 x 23 stimuli). A normalization procedure was used to discount additive differences in RT across subjects.
+* 'grouprtse' is the measurement error on 'grouprt' (standard error).
+* 'groupcategoryjudgment' indicates the categorization decision ("word", "face", or "other") for each stimulus (1 x 23 stimuli).
+* 'groupcategorypercentage' is the percentage of trials (averaged across subjects) on which a given stimulus was deemed to be the category listed in 'groupcategoryjudgment'.
 
 # Terms of use
 
