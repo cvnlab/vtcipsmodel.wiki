@@ -22,6 +22,8 @@ In order to use the modeling code, it is assumed that the [knkutils](http://gith
 
 * **README.md** - A short text document referring the reader to this wiki.
 
+* **LICENSE** - The license that governs this content.
+
 * **experimentN.mat** - The stimuli and data from Experiment N.
 
 * **experimentN.gif** - A sample movie showing what Experiment N actually looked like.
@@ -32,13 +34,19 @@ In order to use the modeling code, it is assumed that the [knkutils](http://gith
 
 * **experimentNthumbnails.png** - A single image showing thumbnails of all stimuli. Note that for Experiment 1, this shows just the first of the ten images corresponding to each stimulus.
 
+* **model_XXX.m** - A standalone script that implements the XXX model. XXX is either 'template' (Template model), 'ipsscaling' (IPS-scaling model), 'driftdiffusionpart1' (Drift diffusion model prediction of reaction times), or 'driftdiffusionpart2' (Drift diffusion model prediction of IPS responses). 
+
+* **model_XXX.mat** - The results after running the model_XXX.m script (excluding the 'a1' variable).
+
+* **html** - This directory contains HTML output illustrating the results of the model scripts, generated through the MATLAB 'publish' command.
+
 # Contents of experiment1.mat
 
 * **'roilabels'** indicates ROI names (1 x 8).
 
 * **'stimlabels'** indicates stimulus names (1 x 23).
 
-* **'stimuli'** is a uint8 matrix with the stimuli (500 pixels x 500 pixels x 10 images x 23 stimuli). The values should be interpreted as linearly related to luminance values (no gamma adjustment required).
+* **'stimuli'** is a uint8 matrix with the stimuli (500 pixels x 500 pixels x 10 images x 23 stimuli). The values should be interpreted as linearly related to luminance values (no gamma adjustment required). 240 pixels corresponds to 2 degrees of visual angle.
 
 * **'subjectbeta'** contains single-subject beta weights (9 subjects x 8 ROIs x 23 stimuli x 3 tasks).
 
@@ -66,7 +74,7 @@ In order to use the modeling code, it is assumed that the [knkutils](http://gith
 
 # Contents of experiment2.mat
 
-The description provided above for experiment1.mat also applies to experiment2.mat, with the following exceptions: there are two ROIs (VWFA, FFA), there is a different number of stimuli (115), there is only 1 image per stimulus, the stimuli have a resolution of 750 pixels x 750 pixels, there is only 1 subject, there is only 1 task, and there are no group-level data nor behavioral data.
+The description provided above for experiment1.mat also applies to experiment2.mat, with the following exceptions: there are two ROIs (VWFA, FFA), there is a different number of stimuli (115), there is only 1 image per stimulus, the stimuli have a resolution of 750 pixels x 750 pixels (240 pixels corresponds to 2 degrees of visual angle), there is only 1 subject, there is only 1 task, and there are no group-level data nor behavioral data.
 
 # Notes
 
