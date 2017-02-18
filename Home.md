@@ -38,7 +38,15 @@ In order to use the modeling code, it is assumed that the [knkutils](http://gith
 
 * **model_XXX.mat** - The results after running the model_XXX.m script (excluding the 'a1' variable).
 
-* **html** - This directory contains HTML output illustrating the results of the model scripts, generated through the MATLAB 'publish' command.
+* **html** - This directory contains HTML output illustrating the results of the model scripts, generated through the MATLAB 'publish' command. We provide convenient links so you can view these in your web browser:
+
+  * [**model_template.html**](http://htmlpreview.github.io/?https://github.com/kendrickkay/vtcipsmodel/blob/master/html/model_template.html)
+
+  * [**model_ipsscaling.html**](http://htmlpreview.github.io/?https://github.com/kendrickkay/vtcipsmodel/blob/master/html/model_ipsscaling.html)
+
+  * [**model_driftdiffusionpart1.html**](http://htmlpreview.github.io/?https://github.com/kendrickkay/vtcipsmodel/blob/master/html/model_driftdiffusionpart1.html)
+
+  * [**model_driftdiffusionpart2.html**](http://htmlpreview.github.io/?https://github.com/kendrickkay/vtcipsmodel/blob/master/html/model_driftdiffusionpart2.html)
 
 # Contents of experiment1.mat
 
