@@ -1,10 +1,10 @@
-*** NOTE: This repository and wiki description page are under construction. ***
+# History
+* 2017/02/19 - Initial release. Contents are complete.
 
 # Introduction
 This github repository provides data and modeling code corresponding to the following paper:
 
->
->
+>Kay, K.N. & Yeatman, J.D. Bottom-up and top-down computations in word- and face-selective cortex. _eLife_ (in press).
 
 If you use these materials in your research, please cite the above paper. You might also be interested in other available datasets and modeling code -- see [this](http://kendrickkay.net/socmodel/), [this](http://kendrickkay.net/vtcdata/), and [this](http://crcns.org/data-sets/vc/vim-1/about-vim-1). If you have any questions, contact [Kendrick](mailto:kendrick@post.harvard.edu).
 
